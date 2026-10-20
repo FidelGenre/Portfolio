@@ -120,6 +120,17 @@ export const translations = {
             "Agent performance dashboard: sales, commissions and closing time",
           ],
         },
+        arkadyus: {
+          title: "Arkadyus",
+          description:
+            "Browser-based arcade of real-time 1v1 skill games. Players fight public or private battles, climb the ranking, enter paid matches for a pot in USDC on Solana, and watch any match live in the Colosseum.",
+          features: [
+            "Real-time 1v1 duels (FatalBlow) with server-authoritative results to prevent cheating",
+            "USDC on Solana wagering: free daily battles plus paid matches for a pot",
+            "Live spectating in the Colosseum: watch and bet on ongoing matches",
+            "NestJS + Socket.IO real-time backend with Supabase for ranking and accounts",
+          ],
+        },
       },
     },
     contact: {
@@ -259,6 +270,17 @@ export const translations = {
             "Gestión de comisiones y pagos seguros con Stripe",
             "Contratos digitales con firma electrónica con validez legal",
             "Dashboard de rendimiento del agente: ventas, comisiones y tiempo de cierre",
+          ],
+        },
+        arkadyus: {
+          title: "Arkadyus",
+          description:
+            "Arcade en el navegador de juegos de habilidad en tiempo real 1v1. Los jugadores pelean en partidas públicas o privadas, suben en el ranking, entran a batallas pagas por un pozo en USDC sobre Solana, y miran cualquier partida en vivo en el Coliseo.",
+          features: [
+            "Duelos 1v1 en tiempo real (FatalBlow) con resultados validados por servidor para evitar trampas",
+            "Apuestas en USDC sobre Solana: batallas gratis diarias y partidas pagas por un pozo",
+            "Modo espectador en vivo en el Coliseo: mirar y apostar en partidas en curso",
+            "Backend en tiempo real con NestJS + Socket.IO y Supabase para ranking y cuentas",
           ],
         },
       },

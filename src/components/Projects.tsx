@@ -11,6 +11,7 @@ import lpticketImg from "@/assets/lpticket_real.png";
 import elpactoImg from "@/assets/elpacto_real.png";
 import petparadiseImg from "@/assets/petparadise_card.png";
 import nexfyImg from "@/assets/nexfy_real.jpg";
+import arkadyusImg from "@/assets/arkadyus_real.png";
 
 type ProjectKey =
   | "ecommerce"
@@ -19,7 +20,8 @@ type ProjectKey =
   | "stealthbid"
   | "social"
   | "petparadise"
-  | "nexfy";
+  | "nexfy"
+  | "arkadyus";
 
 const projectsBase: {
   key: ProjectKey;
@@ -106,6 +108,14 @@ const projectsBase: {
     tags: ["Next.js", "TypeScript", "Shopify", "Storefront API", "Nodemailer", "Vercel"],
     projectUrl: "https://www.petparadiseshop.com.ar/",
     codeUrl: "https://github.com/FidelGenre/petparadiseshop",
+  },
+  {
+    key: "arkadyus",
+    category: "REAL-TIME GAMING",
+    image: arkadyusImg.src,
+    screenshots: [],
+    tags: ["Next.js", "TypeScript", "NestJS", "Socket.IO", "Solana Web3.js", "Supabase"],
+    projectUrl: "https://arkadyus.com",
   },
 ];
 
