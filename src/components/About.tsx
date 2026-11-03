@@ -1,164 +1,173 @@
 "use client";
 
-import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useState, useRef, useEffect, type ReactNode, type MouseEvent as ReactMouseEvent } from "react";
+import type { IconType } from "react-icons";
+import {
+  SiSpring,
+  SiNestjs,
+  SiPostgresql,
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiNodedotjs,
+  SiSocketdotio,
+  SiHtml5,
+  SiTailwindcss,
+  SiDocker,
+  SiGithub,
+  SiVercel,
+  SiFlydotio,
+  SiStripe,
+  SiShopify,
+  SiSupabase,
+  SiExpo,
+  SiCursor,
+  SiPostman,
+  SiFigma,
+} from "react-icons/si";
+import { DiJava, DiCss3Full, DiAws } from "react-icons/di";
+import { FaRobot } from "react-icons/fa6";
 import aboutImage from "@/assets/aboutImage.jpg";
 import yocopiaImage from "@/assets/yocopia.jpg";
 import { useLang } from "@/i18n/LanguageContext";
 
-const technologies = [
-  { name: "JAVA", icon: "☕" },
-  { name: "SpringBoot", icon: "🌱" },
-  { name: "NestJS", icon: "🐱" },
-  { name: "PostgreSQL", icon: "🐘" },
-  { name: "Next.js", icon: "▲" },
-  { name: "React", icon: "⚛️" },
-  { name: "React Native", icon: "📱" },
-  { name: "TypeScript", icon: "TS" },
-  { name: "JavaScript", icon: "JS" },
-  { name: "Node.js", icon: "📗" },
-  { name: "Socket.IO", icon: "⚡" },
-  { name: "HTML5", icon: "🌐" },
-  { name: "CSS3", icon: "🎨" },
-  { name: "Tailwind CSS", icon: "🌊" },
+type SkillItem = { name: string; Icon: IconType };
+
+const skillItems: SkillItem[] = [
+  { name: "JAVA", Icon: DiJava },
+  { name: "SpringBoot", Icon: SiSpring },
+  { name: "NestJS", Icon: SiNestjs },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "React", Icon: SiReact },
+  { name: "React Native", Icon: SiReact },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "JavaScript", Icon: SiJavascript },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "Socket.IO", Icon: SiSocketdotio },
+  { name: "HTML5", Icon: SiHtml5 },
+  { name: "CSS3", Icon: DiCss3Full },
+  { name: "Tailwind CSS", Icon: SiTailwindcss },
+  { name: "AWS", Icon: DiAws },
+  { name: "Docker", Icon: SiDocker },
+  { name: "Git/GitHub", Icon: SiGithub },
+  { name: "Vercel", Icon: SiVercel },
+  { name: "Fly.io", Icon: SiFlydotio },
+  { name: "Stripe", Icon: SiStripe },
+  { name: "Shopify", Icon: SiShopify },
+  { name: "Supabase", Icon: SiSupabase },
+  { name: "Expo", Icon: SiExpo },
+  { name: "AI Integration", Icon: FaRobot },
+  { name: "Cursor", Icon: SiCursor },
+  { name: "Postman", Icon: SiPostman },
+  { name: "Figma", Icon: SiFigma },
 ];
 
-const tools = [
-  { name: "AWS", icon: "☁️" },
-  { name: "Docker", icon: "🐳" },
-  { name: "Git/GitHub", icon: "🐙" },
-  { name: "Vercel", icon: "🚀" },
-  { name: "Fly.io", icon: "✈️" },
-  { name: "Stripe", icon: "💳" },
-  { name: "Shopify", icon: "🛍️" },
-  { name: "Supabase", icon: "🟢" },
-  { name: "Expo", icon: "📱" },
-  { name: "AI Integration", icon: "🤖" },
-  { name: "Cursor", icon: "✨" },
-  { name: "Postman", icon: "📮" },
-  { name: "Figma", icon: "🎨" },
+// Carrusel en filas: cada fila es una tira infinita (los items duplicados
+// una vez) que se desliza sola de lado a lado, filas alternas en sentido
+// contrario y a velocidad distinta. Se pausa la fila entera al pasar el
+// mouse. Los bordes se desvanecen con una máscara en vez de cortar en seco.
+const skillRows: SkillItem[][] = [
+  skillItems.slice(0, 9),
+  skillItems.slice(9, 18),
+  skillItems.slice(18, 27),
 ];
 
-const skillItemClass =
-  "flex min-h-[80px] flex-col items-center justify-center rounded-[15px] border border-[rgba(156,163,175,0.22)] bg-[linear-gradient(135deg,rgba(156,163,175,0.045),rgba(156,163,175,0.09))] px-[0.8rem] py-[1.2rem] text-center text-sm font-semibold text-[#f0f1f3] transition-all duration-300 hover:-translate-y-[6px] hover:scale-[1.04] hover:border-[rgba(156,163,175,0.5)] hover:bg-[linear-gradient(135deg,rgba(156,163,175,0.14),rgba(156,163,175,0.2))] hover:shadow-[0_10px_30px_rgba(156,163,175,0.28)]";
+function SkillPill({ item }: { item: SkillItem }) {
+  return (
+    <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-[rgba(156,163,175,0.3)] bg-[rgba(156,163,175,0.05)] px-5 py-3 transition-all duration-300 hover:border-[rgba(229,231,235,0.7)] hover:bg-[rgba(156,163,175,0.16)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+      <item.Icon className="h-5 w-5 shrink-0 text-[#9ca3af] transition-colors duration-300" />
+      <span className="whitespace-nowrap text-sm font-semibold text-[#d1d5db]">{item.name}</span>
+    </div>
+  );
+}
 
-function SkillsSection({
-  title,
-  items,
-}: {
-  title: string;
-  items: { name: string; icon: string }[];
-}) {
-  // Triplicado: da margen para arrastrar libremente hacia cualquier lado
-  // sin llegar nunca al borde real del contenido.
-  const marqueeItems = [...items, ...items, ...items];
-  const scrollerRef = useRef<HTMLDivElement>(null);
+// El movimiento automático es una animación CSS pura (@keyframes infinita,
+// no depende de ningún cálculo en JS, nunca se puede "trabar"). El arrastre
+// con mouse es el patrón clásico "click and drag to scroll" (mousedown en la
+// fila agrega listeners de mousemove/mouseup en window, moviendo scrollLeft
+// de a incrementos). Para que arrastrar se sienta infinito (nunca llega a
+// una punta), el contenido está triplicado y un handler de scroll reacomoda
+// en silencio la posición un "tercio" para atrás/adelante apenas se acerca
+// a cualquiera de los dos bordes — el mismo truco sirve para el swipe
+// nativo en touch/celular, que no pasa por JS en absoluto.
+function SkillRow({ items, reverse, duration }: { items: SkillItem[]; reverse: boolean; duration: number }) {
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = scrollerRef.current;
+    const el = containerRef.current;
     if (!el) return;
-
-    // Bypasea cualquier scroll-behavior:smooth heredado/ambiental — los
-    // saltos de "wrap" y el incremento cuadro a cuadro tienen que ser
-    // instantáneos, no animados por el navegador.
-    el.style.scrollBehavior = "auto";
-
-    let raf = 0;
-    let interacting = false;
-    let resumeTimeout: ReturnType<typeof setTimeout> | null = null;
-    const AUTO_SPEED = 1; // px por frame cuando nadie la toca
-
-    const oneSetWidth = () => el.scrollWidth / 3;
-
-    // Centrar en la copia del medio. Se reintenta porque en el primer
-    // frame los emojis/iconos pueden no haber terminado de ocupar layout
-    // todavía y scrollWidth leería 0.
-    const center = () => {
-      const one = oneSetWidth();
-      if (one > 0) el.scrollLeft = one;
-    };
-    center();
-    const centerRetry = setTimeout(center, 200);
-
-    const wrap = () => {
-      const one = oneSetWidth();
-      if (one <= 0) return;
-      if (el.scrollLeft < one * 0.5) el.scrollLeft += one;
-      else if (el.scrollLeft > one * 1.5) el.scrollLeft -= one;
-    };
-
-    const tick = () => {
-      // el incremento NO depende de que el centrado ya haya corrido —
-      // así nunca queda bloqueado esperando algo que no pasó.
-      if (!interacting) el.scrollLeft += AUTO_SPEED;
-      wrap();
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
-    const onStart = () => {
-      interacting = true;
-      if (resumeTimeout) clearTimeout(resumeTimeout);
-    };
-    const onEnd = () => {
-      // espera a que se apague el momentum del scroll nativo antes de retomar
-      if (resumeTimeout) clearTimeout(resumeTimeout);
-      resumeTimeout = setTimeout(() => {
-        interacting = false;
-      }, 800);
-    };
-
-    el.addEventListener("touchstart", onStart, { passive: true });
-    el.addEventListener("touchend", onEnd, { passive: true });
-    el.addEventListener("touchcancel", onEnd, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(centerRetry);
-      if (resumeTimeout) clearTimeout(resumeTimeout);
-      el.removeEventListener("touchstart", onStart);
-      el.removeEventListener("touchend", onEnd);
-      el.removeEventListener("touchcancel", onEnd);
-    };
+    el.scrollLeft = el.scrollWidth / 3;
   }, []);
 
+  function handleScroll() {
+    const el = containerRef.current;
+    if (!el) return;
+    const setWidth = el.scrollWidth / 3;
+    if (setWidth <= 0) return;
+    if (el.scrollLeft < setWidth * 0.5) el.scrollLeft += setWidth;
+    else if (el.scrollLeft > setWidth * 1.5) el.scrollLeft -= setWidth;
+  }
+
+  function handleMouseDown(e: ReactMouseEvent<HTMLDivElement>) {
+    const el = containerRef.current;
+    if (!el) return;
+    e.preventDefault();
+    let lastX = e.clientX;
+
+    function handleMouseMove(ev: MouseEvent) {
+      if (!el) return;
+      el.scrollLeft -= ev.clientX - lastX;
+      lastX = ev.clientX;
+    }
+    function handleMouseUp() {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    }
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+  }
+
   return (
-    <div className="rounded-[20px] border border-[rgba(139,146,160,0.35)] bg-[rgba(35,35,35,0.85)] p-5 backdrop-blur-[8px] transition-all duration-300 hover:-translate-y-2 hover:border-[rgba(139,146,160,0.6)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] sm:p-8 lg:p-10">
-      <h3 className="text-gradient-gray relative mb-8 text-center text-2xl font-bold after:absolute after:-bottom-3 after:left-1/2 after:h-1 after:w-20 after:-translate-x-1/2 after:rounded-sm after:bg-[linear-gradient(90deg,#6b7280,#9ca3af)]">
+    <div
+      ref={containerRef}
+      className="skill-row relative cursor-grab select-none overflow-x-auto overflow-y-hidden active:cursor-grabbing"
+      style={{
+        maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+        scrollbarWidth: "none",
+      }}
+      onMouseDown={handleMouseDown}
+      onScroll={handleScroll}
+    >
+      <div
+        className={`skill-row-anim w-max ${reverse ? "skill-row-anim-reverse" : ""}`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        <div className="flex gap-4">
+          {[...items, ...items, ...items].map((item, i) => (
+            <SkillPill key={`${item.name}-${i}`} item={item} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const skillRowDurations = [34, 28, 40];
+
+function SkillsCarousel({ title }: { title: string }) {
+  return (
+    <div>
+      <h3 className="text-gradient-gray relative mb-10 text-center text-2xl font-bold after:absolute after:-bottom-3 after:left-1/2 after:h-1 after:w-20 after:-translate-x-1/2 after:rounded-sm after:bg-[linear-gradient(90deg,#6b7280,#9ca3af)]">
         {title}
       </h3>
 
-      {/* Desktop/tablet: grid fijo con todo el contenido */}
-      <div className="hidden gap-4 sm:grid sm:[grid-template-columns:repeat(auto-fit,minmax(140px,1fr))]">
-        {items.map((item, i) => (
-          <div key={i} className={skillItemClass}>
-            <span className="mb-2 text-2xl">{item.icon}</span>
-            <span className="text-sm">{item.name}</span>
-          </div>
+      <div className="flex flex-col gap-5">
+        {skillRows.map((row, rowIndex) => (
+          <SkillRow key={rowIndex} items={row} reverse={rowIndex % 2 === 1} duration={skillRowDurations[rowIndex]} />
         ))}
-      </div>
-
-      {/* Mobile: scroll horizontal real — se arrastra con el dedo en
-          cualquier dirección y a la velocidad que quieras; suelta y sigue
-          moviéndose sola. */}
-      <div
-        className="relative -mx-5 sm:hidden"
-        style={{
-          maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-          WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        }}
-      >
-        <div
-          ref={scrollerRef}
-          className="no-scrollbar flex gap-3 overflow-x-auto px-5"
-          style={{ touchAction: "pan-x" }}
-        >
-          {marqueeItems.map((item, i) => (
-            <div key={i} className={`${skillItemClass} w-28 flex-shrink-0`}>
-              <span className="mb-2 text-2xl">{item.icon}</span>
-              <span className="text-sm">{item.name}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
@@ -273,10 +282,14 @@ export default function About() {
               {services.map((service, index) => (
                 <div
                   key={index}
-                  className="group relative overflow-hidden rounded-[20px] border border-[rgba(156,163,175,0.3)] bg-[rgba(35,35,35,0.85)] px-4 py-6 text-center backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-[10px] hover:border-[rgba(156,163,175,0.6)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] sm:px-8 sm:py-9"
+                  className="group relative overflow-hidden rounded-[20px] border border-[rgba(156,163,175,0.25)] bg-[linear-gradient(165deg,rgba(45,45,45,0.9),rgba(28,28,28,0.9))] px-4 py-6 text-center backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-[10px] hover:border-[rgba(156,163,175,0.55)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.25)] sm:px-8 sm:py-9"
                 >
-                  <div className="relative mx-auto mb-[0.9rem] flex h-14 w-14 items-center justify-center [&_svg]:h-7 [&_svg]:w-7 [&_svg]:text-[#9ca3af] [&_svg]:transition-all [&_svg]:duration-300 group-hover:[&_svg]:scale-110 group-hover:[&_svg]:text-white sm:mb-[1.3rem] sm:h-20 sm:w-20 sm:[&_svg]:h-10 sm:[&_svg]:w-10">
-                    {service.icon}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_at_top,rgba(156,163,175,0.14),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                  <div className="relative mx-auto mb-[0.9rem] flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,rgba(156,163,175,0.5),rgba(75,85,99,0.4))] p-[1.5px] transition-transform duration-300 group-hover:scale-110 sm:mb-[1.3rem] sm:h-20 sm:w-20">
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-[#232323] [&_svg]:h-7 [&_svg]:w-7 [&_svg]:text-[#9ca3af] [&_svg]:transition-colors [&_svg]:duration-300 group-hover:[&_svg]:text-white sm:[&_svg]:h-10 sm:[&_svg]:w-10">
+                      {service.icon}
+                    </div>
                   </div>
                   <h3 className="relative mb-[0.35rem] text-base font-bold text-white sm:text-xl">
                     {service.title}
@@ -289,11 +302,22 @@ export default function About() {
         </section>
 
         {/* Skills */}
-        <div className="mt-12 grid grid-cols-2 gap-12 max-[980px]:grid-cols-1 max-[980px]:gap-8">
-          <SkillsSection title={t.about.technologies} items={technologies} />
-          <SkillsSection title={t.about.tools} items={tools} />
+        <div className="mb-20 mt-12">
+          <SkillsCarousel title={`${t.about.technologies} & ${t.about.tools}`} />
         </div>
       </div>
+
+      <style>{`
+        @keyframes skillRowScrollLeft { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
+        @keyframes skillRowScrollRight { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
+        .skill-row-anim {
+          animation-name: skillRowScrollLeft;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+        .skill-row-anim-reverse { animation-name: skillRowScrollRight; }
+        .skill-row::-webkit-scrollbar { display: none; width: 0; height: 0; }
+      `}</style>
     </section>
   );
 }
