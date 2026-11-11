@@ -12,6 +12,7 @@ import elpactoImg from "@/assets/elpacto_real.png";
 import petparadiseImg from "@/assets/petparadise_card.png";
 import nexfyImg from "@/assets/nexfy_real.jpg";
 import arkadyusImg from "@/assets/arkadyus_real.png";
+import fiskitImg from "@/assets/fiskit_real.png";
 
 type ProjectKey =
   | "ecommerce"
@@ -21,7 +22,8 @@ type ProjectKey =
   | "social"
   | "petparadise"
   | "nexfy"
-  | "arkadyus";
+  | "arkadyus"
+  | "fiskit";
 
 const projectsBase: {
   key: ProjectKey;
@@ -116,6 +118,14 @@ const projectsBase: {
     screenshots: [],
     tags: ["Next.js", "TypeScript", "NestJS", "Socket.IO", "Solana Web3.js", "Supabase"],
     projectUrl: "https://arkadyus.com",
+  },
+  {
+    key: "fiskit",
+    category: "ELECTRONIC INVOICING API",
+    image: fiskitImg.src,
+    screenshots: [],
+    tags: ["Java", "SpringBoot", "Next.js", "TypeScript", "PostgreSQL", "Mercado Pago", "Docker"],
+    projectUrl: "https://fiskit.com.ar",
   },
 ];
 

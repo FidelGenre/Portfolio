@@ -131,6 +131,17 @@ export const translations = {
             "NestJS + Socket.IO real-time backend with Supabase for ranking and accounts",
           ],
         },
+        fiskit: {
+          title: "FisKit",
+          description:
+            "API-based electronic invoicing for Argentina's ARCA (formerly AFIP). Send a JSON request and get back the invoice number and CAE — FisKit handles the SOAP calls, certificate signing, WSAA tickets, numbering and ARCA outages, with an automatic Mercado Pago integration that invoices every approved payment.",
+          features: [
+            "REST API: POST a JSON invoice request, get the CAE and invoice number back",
+            "Automatic Mercado Pago integration: invoices and emails the PDF on every approved payment",
+            "Handles ARCA's WSFEv1 SOAP, WSAA tickets, certificate signing and numbering",
+            "AES-256-GCM certificate encryption with row-level data isolation per company",
+          ],
+        },
       },
     },
     contact: {
@@ -281,6 +292,17 @@ export const translations = {
             "Apuestas en USDC sobre Solana: batallas gratis diarias y partidas pagas por un pozo",
             "Modo espectador en vivo en el Coliseo: mirar y apostar en partidas en curso",
             "Backend en tiempo real con NestJS + Socket.IO y Supabase para ranking y cuentas",
+          ],
+        },
+        fiskit: {
+          title: "FisKit",
+          description:
+            "Facturación electrónica por API para ARCA (ex AFIP) en Argentina. Mandás un JSON y recibís el número de factura y el CAE — FisKit se encarga del SOAP, la firma del certificado, los tickets WSAA, la numeración y las caídas de ARCA, con integración automática a Mercado Pago que factura cada pago aprobado.",
+          features: [
+            "API REST: mandás un JSON con la factura y recibís el CAE y el número",
+            "Integración automática con Mercado Pago: factura y manda el PDF por mail en cada pago aprobado",
+            "Maneja el SOAP WSFEv1 de ARCA, los tickets WSAA, la firma del certificado y la numeración",
+            "Certificados cifrados con AES-256-GCM y aislamiento de datos por empresa",
           ],
         },
       },
