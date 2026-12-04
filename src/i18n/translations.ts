@@ -87,17 +87,6 @@ export const translations = {
             "Verifiable on-chain audit trails with Google AP2 + Gemini",
           ],
         },
-        social: {
-          title: "Social Network",
-          description:
-            "Social network project designed to connect users through profiles and interactions. Allows user registration, content sharing, and basic social interactions such as following and engagement. Focused on core social features and user experience.",
-          features: [
-            "User registration with profile creation and custom avatar upload",
-            "Follow/unfollow system with personalized activity feed",
-            "Content sharing with image uploads and engagement interactions",
-            "Java Spring Boot REST API backed by PostgreSQL",
-          ],
-        },
         petparadise: {
           title: "Pet Paradise Shop",
           description:
@@ -248,17 +237,6 @@ export const translations = {
             "Liquidaciones B2B sin gas vía protocolo Coinbase x402",
             "Agentes de IA autónomos que negocian y liquidan sin intervención humana",
             "Registros de auditoría verificables on-chain con Google AP2 + Gemini",
-          ],
-        },
-        social: {
-          title: "Red Social",
-          description:
-            "Proyecto de red social diseñado para conectar usuarios a través de perfiles e interacciones. Permite el registro de usuarios, compartir contenido e interacciones sociales básicas como seguir y participar. Enfocado en funciones sociales centrales y la experiencia de usuario.",
-          features: [
-            "Registro de usuarios con creación de perfil y subida de avatar personalizado",
-            "Sistema de seguimiento con feed de actividad personalizado",
-            "Compartir contenido con subida de imágenes e interacciones",
-            "API REST con Java Spring Boot y base de datos PostgreSQL",
           ],
         },
         petparadise: {

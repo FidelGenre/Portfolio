@@ -6,7 +6,6 @@ import ProjectModal from "@/components/ProjectModal";
 
 import ecommerceImg from "@/assets/ecommerce_real.png";
 import dappweb3Img from "@/assets/stealthbid_real.png";
-import socialImg from "@/assets/SocialNetwork.png";
 import lpticketImg from "@/assets/lpticket_real.png";
 import elpactoImg from "@/assets/elpacto_real.png";
 import petparadiseImg from "@/assets/petparadise_card.png";
@@ -19,7 +18,6 @@ type ProjectKey =
   | "lpticket"
   | "elpacto"
   | "stealthbid"
-  | "social"
   | "petparadise"
   | "nexfy"
   | "arkadyus"
@@ -92,15 +90,6 @@ const projectsBase: {
     tags: ["Next.js", "SKALE v2", "Coinbase x402", "Gemini AI", "TypeScript", "Solidity"],
     projectUrl: "https://stealthbidagents.vercel.app/",
     codeUrl: "https://github.com/FidelGenre/Crowdfunding",
-  },
-  {
-    key: "social",
-    category: "SOCIAL NETWORK",
-    image: socialImg.src,
-    screenshots: [],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Java", "SpringBoot", "PostgreSQL"],
-    projectUrl: "https://socialnetworkclient-production.up.railway.app/",
-    codeUrl: "https://github.com/FidelGenre/SocialNetwork",
   },
   {
     key: "petparadise",

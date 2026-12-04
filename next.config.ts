@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    // Only compile the icons actually imported instead of whole react-icons packs.
+    optimizePackageImports: ["react-icons"],
+  },
 };
 
 export default nextConfig;
