@@ -8,7 +8,7 @@ import ecommerceImg from "@/assets/ecommerce_real.png";
 import dappweb3Img from "@/assets/stealthbid_real.png";
 import lpticketImg from "@/assets/lpticket_real.png";
 import elpactoImg from "@/assets/elpacto_real.png";
-import petparadiseImg from "@/assets/petparadise_card.png";
+import petparadiseImg from "@/assets/petparadise_real.png";
 import nexfyImg from "@/assets/nexfy_real.jpg";
 import arkadyusImg from "@/assets/arkadyus_real.png";
 import fiskitImg from "@/assets/fiskit_real.png";
