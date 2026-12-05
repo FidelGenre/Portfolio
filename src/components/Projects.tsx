@@ -71,6 +71,23 @@ const projectsBase: {
     projectUrl: "https://www.nexfyapp.com/",
   },
   {
+    key: "threadly",
+    category: "REDDIT LEAD GENERATION",
+    image: threadlyImg.src,
+    screenshots: [],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Supabase", "Claude AI"],
+    projectUrl: "https://threadly-hazel-six.vercel.app/",
+  },
+  {
+    key: "petparadise",
+    category: "PET E-COMMERCE",
+    image: petparadiseImg.src,
+    screenshots: [],
+    tags: ["Next.js", "TypeScript", "Shopify", "Storefront API", "Nodemailer", "Vercel"],
+    projectUrl: "https://www.petparadiseshop.com.ar/",
+    codeUrl: "https://github.com/FidelGenre/petparadiseshop",
+  },
+  {
     key: "ecommerce",
     category: "E-COMMERCE",
     image: ecommerceImg.src,
@@ -94,15 +111,6 @@ const projectsBase: {
     codeUrl: "https://github.com/FidelGenre/Crowdfunding",
   },
   {
-    key: "petparadise",
-    category: "PET E-COMMERCE",
-    image: petparadiseImg.src,
-    screenshots: [],
-    tags: ["Next.js", "TypeScript", "Shopify", "Storefront API", "Nodemailer", "Vercel"],
-    projectUrl: "https://www.petparadiseshop.com.ar/",
-    codeUrl: "https://github.com/FidelGenre/petparadiseshop",
-  },
-  {
     key: "arkadyus",
     category: "REAL-TIME GAMING",
     image: arkadyusImg.src,
@@ -117,14 +125,6 @@ const projectsBase: {
     screenshots: [],
     tags: ["Java", "SpringBoot", "Next.js", "TypeScript", "PostgreSQL", "Mercado Pago", "Docker"],
     projectUrl: "https://fiskit.com.ar",
-  },
-  {
-    key: "threadly",
-    category: "REDDIT LEAD GENERATION",
-    image: threadlyImg.src,
-    screenshots: [],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Supabase", "Claude AI"],
-    projectUrl: "https://threadly-hazel-six.vercel.app/",
   },
 ];
 
