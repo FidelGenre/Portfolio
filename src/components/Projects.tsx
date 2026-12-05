@@ -12,6 +12,7 @@ import petparadiseImg from "@/assets/petparadise_card.png";
 import nexfyImg from "@/assets/nexfy_real.jpg";
 import arkadyusImg from "@/assets/arkadyus_real.png";
 import fiskitImg from "@/assets/fiskit_real.png";
+import threadlyImg from "@/assets/threadly_real.png";
 
 type ProjectKey =
   | "ecommerce"
@@ -21,7 +22,8 @@ type ProjectKey =
   | "petparadise"
   | "nexfy"
   | "arkadyus"
-  | "fiskit";
+  | "fiskit"
+  | "threadly";
 
 const projectsBase: {
   key: ProjectKey;
@@ -115,6 +117,14 @@ const projectsBase: {
     screenshots: [],
     tags: ["Java", "SpringBoot", "Next.js", "TypeScript", "PostgreSQL", "Mercado Pago", "Docker"],
     projectUrl: "https://fiskit.com.ar",
+  },
+  {
+    key: "threadly",
+    category: "REDDIT LEAD GENERATION",
+    image: threadlyImg.src,
+    screenshots: [],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "Supabase", "Claude AI"],
+    projectUrl: "https://threadly-hazel-six.vercel.app/",
   },
 ];
 

@@ -131,6 +131,17 @@ export const translations = {
             "AES-256-GCM certificate encryption with row-level data isolation per company",
           ],
         },
+        threadly: {
+          title: "Threadly",
+          description:
+            "SaaS that finds Reddit threads where people are asking for a product like yours, prioritizes the ones already ranking on Google, and drafts a reply or DM matching each community's tone — you review it and post it yourself.",
+          features: [
+            "Scans Reddit for discussions matching a product's keywords and scores relevance",
+            "Prioritizes threads that already rank in Google search results",
+            "Drafts AI-written replies and DMs matched to each subreddit's tone",
+            "Credit-based usage with manual review before posting — no auto-posting",
+          ],
+        },
       },
     },
     contact: {
@@ -281,6 +292,17 @@ export const translations = {
             "Integración automática con Mercado Pago: factura y manda el PDF por mail en cada pago aprobado",
             "Maneja el SOAP WSFEv1 de ARCA, los tickets WSAA, la firma del certificado y la numeración",
             "Certificados cifrados con AES-256-GCM y aislamiento de datos por empresa",
+          ],
+        },
+        threadly: {
+          title: "Threadly",
+          description:
+            "SaaS que encuentra hilos de Reddit donde la gente pide un producto como el tuyo, prioriza los que ya rankean en Google, y redacta una respuesta o DM con el tono de cada comunidad — vos lo revisás y lo publicás.",
+          features: [
+            "Escanea Reddit en busca de discusiones que coincidan con las keywords del producto y las puntúa por relevancia",
+            "Prioriza los hilos que ya rankean en los resultados de búsqueda de Google",
+            "Redacta respuestas y DMs con IA, adaptados al tono de cada subreddit",
+            "Uso por créditos con revisión manual antes de publicar — sin auto-posteo",
           ],
         },
       },
