@@ -59,7 +59,7 @@ const projectsBase: {
     image: elpactoImg.src,
     screenshots: [],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "NestJS", "Socket.IO", "PWA"],
-    projectUrl: "https://elpactoclub-frontend.fly.dev/",
+    projectUrl: "https://elpactoclub.vercel.app",
     codeUrl: "https://github.com/FidelGenre/ElPactoClub",
   },
   {
