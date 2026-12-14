@@ -106,7 +106,7 @@ const projectsBase: {
     category: "WEB3 MARKETPLACE",
     image: dappweb3Img.src,
     screenshots: [],
-    tags: ["Next.js", "SKALE v2", "Coinbase x402", "Gemini AI", "TypeScript", "Solidity"],
+    tags: ["Hackathon", "Next.js", "SKALE v2", "Coinbase x402", "Gemini AI", "TypeScript", "Solidity"],
     projectUrl: "https://stealthbidagents.vercel.app/",
     codeUrl: "https://github.com/FidelGenre/Crowdfunding",
   },
@@ -117,6 +117,7 @@ const projectsBase: {
     screenshots: [],
     tags: ["Next.js", "TypeScript", "NestJS", "Socket.IO", "Solana Web3.js", "Supabase"],
     projectUrl: "https://arkadyus.com",
+    codeUrl: "https://github.com/FidelGenre/arkadyus",
   },
   {
     key: "fiskit",
@@ -125,6 +126,7 @@ const projectsBase: {
     screenshots: [],
     tags: ["Java", "SpringBoot", "Next.js", "TypeScript", "PostgreSQL", "Mercado Pago", "Docker"],
     projectUrl: "https://fiskit.com.ar",
+    codeUrl: "https://github.com/FidelGenre/fiskit",
   },
 ];
 

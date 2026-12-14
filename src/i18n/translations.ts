@@ -77,7 +77,7 @@ export const translations = {
           ],
         },
         stealthbid: {
-          title: "StealthBid (Agentic Commerce Web3)",
+          title: "StealthBid (Hackathon Microapp)",
           description:
             "First B2B marketplace for autonomous AI agents. Features privacy-first negotiations using SKALE BITE v2 (Threshold Encryption), gasless settlements via Coinbase x402, and verifiable audit trails with Google AP2.",
           features: [
@@ -240,7 +240,7 @@ export const translations = {
           ],
         },
         stealthbid: {
-          title: "StealthBid (Comercio Agéntico Web3)",
+          title: "StealthBid (Microapp para Hackathon)",
           description:
             "Primer marketplace B2B para agentes de IA autónomos. Ofrece negociaciones privadas con SKALE BITE v2 (Cifrado por Umbral), liquidaciones sin gas vía Coinbase x402 y registros de auditoría verificables con Google AP2.",
           features: [
